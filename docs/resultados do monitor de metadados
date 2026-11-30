@@ -1,0 +1,99 @@
+resultados do monitor de metadados
+
+┌──(root㉿kali)-[/home/kali/scripts]
+└─# sudo python3 sniffer_metadata_lab.py --iface eth0 --seconds 30 --confirm-lab
+Interface: eth0
+Filtro:    net 172.16.224.0/24
+Duração:   30 segundos
+Exibindo apenas metadados. Ctrl+C também encerra.
+------------------------------------------------------------------------
+11:53:58 ICMP  172.16.224.108 -> 172.16.224.110 tamanho=98 bytes
+11:53:58 ICMP  172.16.224.110 -> 172.16.224.108 tamanho=98 bytes
+11:53:59 ICMP  172.16.224.108 -> 172.16.224.110 tamanho=98 bytes
+11:53:59 ICMP  172.16.224.110 -> 172.16.224.108 tamanho=98 bytes
+11:54:00 ICMP  172.16.224.108 -> 172.16.224.110 tamanho=98 bytes
+11:54:00 ICMP  172.16.224.110 -> 172.16.224.108 tamanho=98 bytes
+11:54:02 TCP   172.16.224.108 -> 172.16.224.110 tamanho=74 bytes 49940 -> 80 flags=S
+11:54:02 TCP   172.16.224.110 -> 172.16.224.108 tamanho=74 bytes 80 -> 49940 flags=SA
+11:54:02 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 49940 -> 80 flags=A
+11:54:02 TCP   172.16.224.108 -> 172.16.224.110 tamanho=145 bytes 49940 -> 80 flags=PA
+11:54:02 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 80 -> 49940 flags=A
+11:54:03 TCP   172.16.224.110 -> 172.16.224.108 tamanho=221 bytes 80 -> 49940 flags=PA
+11:54:03 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 49940 -> 80 flags=A
+11:54:03 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 49940 -> 80 flags=FA
+11:54:03 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 80 -> 49940 flags=A
+11:54:03 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 80 -> 49940 flags=FA
+11:54:03 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 49940 -> 80 flags=A
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=74 bytes 38118 -> 445 flags=S
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=74 bytes 445 -> 38118 flags=SA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38118 -> 445 flags=A
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=233 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 445 -> 38118 flags=A
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=197 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38118 -> 445 flags=A
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=226 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=440 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=302 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=192 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=226 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=440 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=264 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=192 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=164 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=118 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=172 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=173 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=270 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=194 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=258 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=714 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=111 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=105 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=105 bytes 38118 -> 445 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=105 bytes 445 -> 38118 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38118 -> 445 flags=FA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=74 bytes 41206 -> 139 flags=S
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=74 bytes 139 -> 41206 flags=SA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41206 -> 139 flags=A
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=138 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 139 -> 41206 flags=A
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=70 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41206 -> 139 flags=A
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=211 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=197 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=226 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=440 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=302 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 445 -> 38118 flags=FA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38118 -> 445 flags=A
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=192 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=226 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=440 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=264 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=192 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=164 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=118 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=204 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=134 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=204 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=175 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=105 bytes 41206 -> 139 flags=PA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=105 bytes 139 -> 41206 flags=PA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41206 -> 139 flags=FA
+11:54:06 TCP   172.16.224.110 -> 172.16.224.108 tamanho=66 bytes 139 -> 41206 flags=FA
+11:54:06 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41206 -> 139 flags=A
+11:54:12 UDP   172.16.224.108 -> 172.16.223.33 tamanho=87 bytes 60301 -> 53
+11:54:12 UDP   172.16.223.33 -> 172.16.224.108 tamanho=87 bytes 53 -> 60301
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=74 bytes 38128 -> 445 flags=S
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=74 bytes 41218 -> 139 flags=S
+11:54:12 TCP   172.16.224.110 -> 172.16.224.108 tamanho=74 bytes 445 -> 38128 flags=SA
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38128 -> 445 flags=A
+11:54:12 TCP   172.16.224.110 -> 172.16.224.108 tamanho=74 bytes 139 -> 41218 flags=SA
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41218 -> 139 flags=A
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 38128 -> 445 flags=RA
+11:54:12 TCP   172.16.224.108 -> 172.16.224.110 tamanho=66 bytes 41218 -> 139 flags=RA
+------------------------------------------------------------------------
+Monitoramento encerrado; nenhum arquivo de captura foi salvo.
+                                                                                                                                                                                                                                         
+┌──(root㉿kali)-[/home/kali/scripts]
+└─# 
