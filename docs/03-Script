@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Monitor de metadados para a rede isolada 172.16.224.0/24.
+
+Não salva capturas, não lê payloads e não extrai credenciais.
+Use apenas na sua rede de laboratório autorizada.
+"""
+
+import argparse
+from datetime import datetime
+
+from scapy.all import IP, TCP, UDP, ICMP, sniff
+
+LAB_FILTER = "net 172.16.224.0/24"
+
+
+def describe(packet):
+    if IP not in packet:
+        return
+
+    ip = packet[IP]
+    timestamp = datetime.now().strftime("%H:%M:%S")
+    protocol = ip.proto
+    details = ""
+
+    if TCP in packet:
+        tcp = packet[TCP]
+        protocol = "TCP"
+        details = f" {tcp.sport} -> {tcp.dport} flags={tcp.flags}"
+    elif UDP in packet:
+        udp = packet[UDP]
+        protocol = "UDP"
+        details = f" {udp.sport} -> {udp.dport}"
+    elif ICMP in packet:
+        protocol = "ICMP"
+
+    # Exibe apenas cabeçalhos/metadados; não acessa nem imprime o payload.
+    print(
+        f"{timestamp} {protocol:<5} "
+        f"{ip.src} -> {ip.dst} "
+        f"tamanho={len(packet)} bytes{details}",
+        flush=True,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Exibe metadados de pacotes na rede isolada do laboratório."
+    )
+    parser.add_argument(
+        "--iface",
+        required=True,
+        help="interface do Kali, por exemplo eth0 ou enp0s3",
+    )
+    parser.add_argument(
+        "--seconds",
+        type=int,
+        default=30,
+        help="duração da captura: 1 a 120 segundos (padrão: 30)",
+    )
+    parser.add_argument(
+        "--confirm-lab",
+        action="store_true",
+        help="confirma que a interface está ligada somente ao laboratório autorizado",
+    )
+    args = parser.parse_args()
+
+    if not args.confirm_lab:
+        parser.error("adicione --confirm-lab somente após confirmar o isolamento da rede")
+    if not 1 <= args.seconds <= 120:
+        parser.error("--seconds deve estar entre 1 e 120")
+
+    print(f"Interface: {args.iface}")
+    print(f"Filtro:    {LAB_FILTER}")
+    print(f"Duração:   {args.seconds} segundos")
+    print("Exibindo apenas metadados. Ctrl+C também encerra.")
+    print("-" * 72)
+
+    try:
+        sniff(
+            iface=args.iface,
+            filter=LAB_FILTER,
+            prn=describe,
+            store=False,
+            timeout=args.seconds,
+            promisc=False,
+        )
+    except PermissionError:
+        parser.error("permissão insuficiente; execute com sudo")
+    except OSError as error:
+        parser.error(f"falha ao iniciar captura: {error}")
+
+    print("-" * 72)
+    print("Monitoramento encerrado; nenhum arquivo de captura foi salvo.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+sudo python3 sniffer_metadata_lab.py --iface eth0 --seconds 30 --confirm-lab
