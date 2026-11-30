@@ -20,4 +20,4 @@ O simulador:
 Requisitos: Python 3.
 
 ```bash
-python3 simulador.py
+sniffer_metadata_lab.py
